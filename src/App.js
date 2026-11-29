@@ -52,9 +52,19 @@ const TOASTER_STYLE = {
 const TOAST_OPTIONS = { style: TOASTER_STYLE };
 
 function Shell() {
-  const [ready, setReady] = React.useState(() => sessionStorage.getItem('ty_loader_seen') === '1');
+  const [ready, setReady] = React.useState(() => {
+    try {
+      return sessionStorage.getItem('ty_intro_logo_v2') === '1';
+    } catch {
+      return false;
+    }
+  });
   const handleDone = React.useCallback(() => {
-    sessionStorage.setItem('ty_loader_seen', '1');
+    try {
+      sessionStorage.setItem('ty_intro_logo_v2', '1');
+    } catch {
+      // Keep the intro dismissible when private browsers deny session storage.
+    }
     setReady(true);
   }, []);
   const showLoader = !ready;
