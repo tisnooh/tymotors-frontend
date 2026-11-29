@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 function Logo({ phase }) {
   return (
     <div className="relative overflow-hidden">
-      <div
-        aria-label="TYMotors"
-        className="ty-display text-5xl md:text-7xl lg:text-8xl font-bold text-white"
-        style={{ letterSpacing: '0.18em', animation: 'ty-intro-reveal 900ms cubic-bezier(.16,1,.3,1) both', fontSize: 'clamp(2rem, 8vw, 6rem)' }}
-      >
-        TYMOTORS
-      </div>
+      <img
+        src="/tymotors-logo.png"
+        alt="TYMotors"
+        width="386"
+        height="61"
+        className="mx-auto h-auto w-[min(80vw,520px)]"
+        style={{ animation: 'ty-intro-reveal 1200ms cubic-bezier(.16,1,.3,1) both' }}
+      />
       <div
         className="pointer-events-none absolute inset-y-0 w-1/2 opacity-0"
         style={{
@@ -40,9 +41,9 @@ export function Loader({ onDone }) {
       const t0 = setTimeout(() => onDone?.(), 50);
       return () => clearTimeout(t0);
     }
-    const t1 = setTimeout(() => setPhase(1), 650);
-    const t2 = setTimeout(() => setPhase(2), 2200);
-    const t3 = setTimeout(() => onDone?.(), 2800);
+    const t1 = setTimeout(() => setPhase(1), 1000);
+    const t2 = setTimeout(() => setPhase(2), 3400);
+    const t3 = setTimeout(() => onDone?.(), 4000);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
