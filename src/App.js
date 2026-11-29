@@ -48,10 +48,23 @@ const TOASTER_STYLE = {
 
 const TOAST_OPTIONS = { style: TOASTER_STYLE };
 
+// Version the introduction so existing browser sessions see an updated design once.
+const INTRO_SESSION_KEY = 'ty_intro_logo_v2';
+
 function Shell() {
-  const [ready, setReady] = React.useState(() => sessionStorage.getItem('ty_loader_seen') === '1');
+  const [ready, setReady] = React.useState(() => {
+    try {
+      return window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const handleDone = React.useCallback(() => {
-    sessionStorage.setItem('ty_loader_seen', '1');
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      // Private/in-app browsers can deny storage; the introduction must still close.
+    }
     setReady(true);
   }, []);
   const showLoader = !ready;

@@ -36,11 +36,6 @@ export function Loader({ onDone }) {
   const { t } = useTranslation();
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      const t0 = setTimeout(() => onDone?.(), 50);
-      return () => clearTimeout(t0);
-    }
     const t1 = setTimeout(() => setPhase(1), 1000);
     const t2 = setTimeout(() => setPhase(2), 3400);
     const t3 = setTimeout(() => onDone?.(), 4000);
@@ -56,7 +51,8 @@ export function Loader({ onDone }) {
   return (
     <div
       data-testid="loader-overlay"
-      className={`fixed inset-0 z-[100] bg-[#050608] flex items-center justify-center transition-opacity duration-[600ms] ${isOut ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      className={`fixed inset-0 z-[100] bg-[#050608] flex items-center justify-center transition-opacity ${isOut ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      style={{ minHeight: '100svh', transitionDuration: '600ms' }}
     >
       <style>{`
         @keyframes ty-intro-reveal {
@@ -82,7 +78,7 @@ export function Loader({ onDone }) {
         <p className="mt-6 font-mono text-[10px] tracking-[0.4em] uppercase text-[#F2C94C]/70" style={{ animation: 'ty-intro-reveal 900ms 350ms both' }}>
           {t('loader.tagline')}
         </p>
-        <div className="mt-6 mx-auto h-px w-40 bg-[#232B3A] overflow-hidden">
+        <div aria-hidden="true" className="mt-6 mx-auto h-px w-40 bg-[#232B3A] overflow-hidden">
           <div
             className="h-full bg-[#E10600] origin-left"
             style={{ transform: `scaleX(${progressScale(phase)})`, transition: 'transform 1s cubic-bezier(.22,1,.36,1)', boxShadow: '0 0 12px rgba(225,6,0,.6)' }}
