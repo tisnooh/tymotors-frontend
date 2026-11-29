@@ -31,8 +31,8 @@ export const HOME_PHOTOS = {
   porscheBrand: redditPhoto('porscheBrand', 'porsche-gt3-touring-silver-reddit', 1080, 1080, 'u/demoralising (posting account; photographer unconfirmed)', 'Porsche 911 GT3 Touring [1080x1080]', 'https://www.reddit.com/r/carporn/comments/r91zqe/porsche_911_gt3_touring_1080x1080/'),
   volkswagen: redditPhoto('volkswagen', 'volkswagen-golf-r-anthracite-reddit', 4000, 6000, 'u/ninjaxmist1 (posting account; photographer signature retained)', 'A quick photoshoot with my Buddy’s golf', 'https://www.reddit.com/r/GolfGTI/comments/u65t96/a_quick_photoshoot_with_my_buddys_golf/?i=1'),
   toyota: independentPhoto('toyota', 'toyota-supra-levella-night', 1280, 854, null, 'Toyota GR Supra LEVELLA-MANSORY 1 of 1', 'https://www.garaget.org/?car=426889&image=4015280'),
-  cockpit: commonsPhoto('cockpit', 'technology-bmw-g81', 1280, 853, 'Ethan Llamas', 'BMW M3 Competition G81 xDrive Touring interior', 'BMW_M3_Competition_G81_xDrive_Touring_interior.jpg'),
-  technology: commonsPhoto('technology', 'technology-android-auto', 1280, 851, 'Mavila2', 'Android Auto in usage', 'Android_Auto_in_usage.jpg'),
+  cockpit: commonsPhoto('cockpit', 'technology-bmw-g81-hd', 1920, 1280, 'Ethan Llamas', 'BMW M3 Competition G81 xDrive Touring interior', 'BMW_M3_Competition_G81_xDrive_Touring_interior.jpg'),
+  technology: commonsPhoto('technology', 'technology-android-auto-hd', 1920, 1277, 'Mavila2', 'Android Auto in usage', 'Android_Auto_in_usage.jpg'),
   detail: redditPhoto('detail', 'detail-amg-red-caliper-reddit', 2541, 2737, null, 'Simple picture of extraordinary things', 'https://www.reddit.com/r/AMG/comments/lbrha9/simple_picture_of_extraordinary_things/'),
 };
 export const HOME_BRAND_PHOTOS = {

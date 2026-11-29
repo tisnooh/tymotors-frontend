@@ -177,7 +177,7 @@ export function StorytellingSection() {
                   />
                 )}
                 <img
-                  {...responsiveImageProps(BEAT_IMAGES[index], [480, 640, 900], '(max-width: 767px) 100vw, 31rem', 72)}
+                  {...responsiveImageProps(BEAT_IMAGES[index], index === 3 ? [900, 1600, 2400] : [480, 640, 900], '(max-width: 767px) 100vw, 31rem', index === 3 ? 90 : 72)}
                   alt=""
                   loading="lazy"
                   decoding="async"
