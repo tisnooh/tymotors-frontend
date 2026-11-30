@@ -13,6 +13,10 @@ import { SearchOverlay } from '@/components/layout/SearchOverlay';
 import { Loader } from '@/components/layout/Loader';
 import { SeoManager } from '@/components/layout/SeoManager';
 import CookieConsent from '@/components/layout/CookieConsent';
+import ComingSoon from '@/pages/ComingSoon';
+
+// Set to false when the storefront is ready to reopen.
+const STOREFRONT_COMING_SOON = true;
 const Home = React.lazy(() => import('@/pages/Home'));
 const Shop = React.lazy(() => import('@/pages/Shop'));
 const CategoryPage = React.lazy(() => import('@/pages/CategoryPage'));
@@ -133,7 +137,7 @@ export default function App() {
         <React.Suspense fallback={<div className="min-h-screen bg-[#050608]" aria-label="Chargement" />}>
         <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
-        <Route path="*" element={<AppProvider>
+        <Route path="*" element={STOREFRONT_COMING_SOON ? <ComingSoon /> : <AppProvider>
           <SmoothScrollProvider>
             <Shell />
           </SmoothScrollProvider>

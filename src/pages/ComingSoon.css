@@ -1,0 +1,38 @@
+.ty-coming-soon {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: #f2f4f7;
+  background: radial-gradient(ellipse at 90% 30%, rgba(166, 12, 12, .14), transparent 55%), #050608;
+  padding: clamp(24px, 5vw, 72px);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.ty-coming-soon__header, .ty-coming-soon__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.ty-coming-soon__header img { width: clamp(160px, 23vw, 260px); height: auto; }
+.ty-coming-soon__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #b7bac2;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ty-coming-soon__status > span { width: 6px; height: 6px; background: #e10600; border-radius: 50%; }
+.ty-coming-soon__main { flex: 1; width: 100%; max-width: 1100px; margin: auto; padding: clamp(80px, 14vh, 160px) 0; }
+.ty-coming-soon__eyebrow { color: #c9ab58; font-size: clamp(10px, 1.2vw, 13px); letter-spacing: .22em; text-transform: uppercase; margin: 0 0 28px; line-height: 1.8; }
+.ty-coming-soon h1 { font-family: 'Space Grotesk', Inter, sans-serif; font-size: clamp(48px, 9.5vw, 124px); letter-spacing: -.055em; font-weight: 500; line-height: 1.04; margin: 0; }
+.ty-coming-soon h1 span { display: block; color: #a4a8b2; }
+.ty-coming-soon__line { width: 80px; height: 2px; margin: 36px 0; background: linear-gradient(90deg, #e10600, #c9ab58); }
+.ty-coming-soon__description { max-width: 510px; font-size: clamp(15px, 1.6vw, 18px); color: #b7bac2; line-height: 1.8; margin: 0; }
+.ty-coming-soon__invitation { color: #e0e2e7; font-size: 14px; line-height: 1.8; margin: 20px 0 0; }
+.ty-coming-soon__footer { border-top: 1px solid #25262c; padding-top: 24px; color: #8e929e; font-size: 12px; }
+@media (max-width: 480px) {
+  .ty-coming-soon__header { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .ty-coming-soon__main { padding: 68px 0; }
+}
