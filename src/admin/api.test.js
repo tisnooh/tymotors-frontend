@@ -4,11 +4,12 @@ import { errorMessage, money, date } from './api';
 test('missing financial data is never presented as zero', () => {
   expect(money(null)).toBe('Non disponible');
   expect(money(undefined)).toBe('Non disponible');
-  expect(money(0)).toContain('0,00');
+  expect(money(0)).toBe('0\u00a0€');
 });
 test('money uses integer cents and French formatting', () => {
   expect(money(8990)).toContain('89,90');
-  expect(money(-500)).toContain('-5,00');
+  expect(money(-500)).toBe('-5\u00a0€');
+  expect(money(29900)).toBe('299\u00a0€');
 });
 test('authorization failures have actionable messages', () => {
   expect(errorMessage({ response: { status: 401 } })).toContain('Reconnectez');

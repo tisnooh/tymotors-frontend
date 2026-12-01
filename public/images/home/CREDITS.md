@@ -1,5 +1,14 @@
 # Homepage photograph credits — TYMotors
 
+## Existing HD cockpit and technology assets — inventory checked 1 December 2026
+
+These are the HD files already selected by `src/lib/homeEditorialPhotos.js` before the pricing changes. The rows record their existing source and licence metadata and the SHA-256 of the current local bytes. This inventory update does not replace or retouch any photograph; the earlier lower-resolution entries remain below as historical records.
+
+| Local file | Title / credit | Source recorded in the existing map | Licence recorded in the existing map | Dimensions | SHA256 |
+| --- | --- | --- | --- | --- | --- |
+| [technology-bmw-g81-hd.jpg](technology-bmw-g81-hd.jpg) | BMW M3 Competition G81 xDrive Touring interior — Ethan Llamas | [Author's upload](https://commons.wikimedia.org/wiki/File:BMW_M3_Competition_G81_xDrive_Touring_interior.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1920 × 1280 | `dc25facb7ba14e1ec1b12adfd3dfb24af64e98f5da82f003cc775427337ae71e` |
+| [technology-android-auto-hd.jpg](technology-android-auto-hd.jpg) | Android Auto in usage — Mavila2 | [Author's upload](https://commons.wikimedia.org/wiki/File:Android_Auto_in_usage.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1920 × 1277 | `b9646b8937a84b9726baed45a69db82eb80ffecef96150afb5cf06119c17300a` |
+
 ## Audi, Volkswagen and Toyota selection — 16 October 2026
 
 The owner approved the Reddit Audi S5 and anthracite Golf R proposals, rejecting the Reddit Supra in favour of the earlier black Supra front three-quarter night photograph from Garaget. These replace only the shared Audi, Volkswagen and Toyota brand photographs (homepage cards, brand index and brand banners). Other photographs, layout, shopping links and product images are unchanged. Original JPEG bytes, including the Volkswagen photographer signature and existing vehicle markings, are retained without retouching. Public provenance is not permission; no commercial reuse licence is confirmed or asserted. The former Commons assets and their original notices remain below as historical records.

@@ -31,6 +31,23 @@ test('legacy image field is still supported', () => {
   expect(host.querySelector('img').getAttribute('src')).toBe('/legacy.jpg');
 });
 
+test('whole-euro lines and real shipping and total cents are rendered exactly as returned by the API', () => {
+  cart = { ...cart, items: [{ ...cart.items[0], price: 299, quantity: 1, line_total: 299 }], subtotal: 299, shipping: 14.95, total: 313.95 };
+  act(() => root.render(<Cart />));
+  expect(host.querySelector('[data-testid="cart-item-line-total"]').textContent).toBe('299\u00a0€');
+  expect(host.querySelector('[data-testid="cart-subtotal"]').textContent).toBe('299\u00a0€');
+  expect(host.querySelector('[data-testid="cart-shipping"]').textContent).toBe('14,95\u00a0€');
+  expect(host.querySelector('[data-testid="cart-total"]').textContent).toBe('313,95\u00a0€');
+});
+
+test('a discounted line from the server keeps its cents instead of the standard-price ending', () => {
+  cart.items[0] = { ...cart.items[0], price: 299, quantity: 1, line_total: 269.1 };
+  cart.subtotal = 269.1; cart.shipping = 0; cart.total = 269.1;
+  act(() => root.render(<Cart />));
+  expect(host.querySelector('[data-testid="cart-item-line-total"]').textContent).toBe('269,10\u00a0€');
+  expect(host.querySelector('[data-testid="cart-total"]').textContent).toBe('269,10\u00a0€');
+});
+
 test.each(['images', 'image'])('the Golf neutral main photo is used from the %s field without changing totals', field => {
   const [source, edit] = Object.entries(edits)[0];
   cart.items[0][field] = field === 'images' ? [source] : source;

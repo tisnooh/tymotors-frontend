@@ -335,11 +335,11 @@ test('silver GT3 Touring is used only for Porsche branding, keeping the night Un
   expect(host.querySelectorAll('.universe-card img')[2].getAttribute('src')).toBe(HOME_PHOTOS.sport.src);
 });
 
-test('approved photos exclude CONCAVO, retain Porsche and move the exact BMW cockpit bytes to Interior', () => {
+test('approved photos exclude CONCAVO, retain Porsche and use the existing HD cockpit and technology assets', () => {
   const replacements = {
     bmw: 'bmw-430i-black-reddit', mercedes: 'mercedes-amg-gtr-grey', audi: 'audi-s5-black-reddit',
     volkswagen: 'volkswagen-golf-r-anthracite-reddit', toyota: 'toyota-supra-levella-night',
-    cockpit: 'technology-bmw-g81', technology: 'technology-android-auto', detail: 'detail-amg-red-caliper-reddit',
+    cockpit: 'technology-bmw-g81-hd', technology: 'technology-android-auto-hd', detail: 'detail-amg-red-caliper-reddit',
   };
   for (const [key, file] of Object.entries(replacements)) {
     expect(HOME_PHOTOS[key].src).toBe(`/images/home/${file}.jpg`);
@@ -349,8 +349,8 @@ test('approved photos exclude CONCAVO, retain Porsche and move the exact BMW coc
   }
   const preserved = {
     porsche: ['porsche-manthey', '1d32bd08e5eea412833f424f219aca5b687bd3740f6918a4142708e5b9e8ad62'],
-    cockpit: ['technology-bmw-g81', '399d0278a8164ac4c373c68780ef5d2715fb956b6228121018b21b70fbf97137'],
-    technology: ['technology-android-auto', 'a118d54e050b1cf5de0c17908b442d68f5a00c13bfedbe03e9e8f19a15f2c127'],
+    cockpit: ['technology-bmw-g81-hd', 'dc25facb7ba14e1ec1b12adfd3dfb24af64e98f5da82f003cc775427337ae71e'],
+    technology: ['technology-android-auto-hd', 'b9646b8937a84b9726baed45a69db82eb80ffecef96150afb5cf06119c17300a'],
   };
   for (const [key, [file, hash]] of Object.entries(preserved)) {
     expect(HOME_PHOTOS[key].src).toBe(`/images/home/${file}.jpg`);

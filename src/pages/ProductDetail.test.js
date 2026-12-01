@@ -45,6 +45,16 @@ test('product lookup failure is not an endless loading screen', async () => {
   expect(host.textContent).toContain('Ce produit est introuvable');
   expect(host.querySelector('a').getAttribute('href')).toBe('/shop');
 });
+
+test('standard price display matches the unrounded structured SEO price and keeps drafts blocked', async () => {
+  Products.get.mockResolvedValue({ id: 'fixture', slug: 'fixture', name: 'Pièce test', status: 'draft', price: 299, stock: 0, images: [], currency: 'EUR', specs: {} });
+  Products.list.mockResolvedValue({ items: [] });
+  await act(async () => root.render(<ProductDetail/>));
+  expect(host.querySelector('[data-testid="product-price"]').textContent).toBe('299\u00a0€');
+  const schema = JSON.parse(document.head.querySelector('script[data-tymotors-product="true"]').textContent);
+  expect(Number(schema.offers.price)).toBe(299);
+  expect(host.querySelector('[data-testid="product-add-to-cart-button"]').disabled).toBe(true);
+});
 test('related lookup failure keeps full product details visible', async () => {
   Products.get.mockResolvedValue({ id: 'fixture', slug: 'fixture', name: 'Pièce test', description: 'Description vérifiée', status: 'active', price: 19.99, stock: 3, images: ['/one.jpg', '/two.jpg'], currency: 'EUR', delivery_estimate: 'Délai test', specs: {}, package_contents: ['Pièce', 'Notice'] });
   Products.list.mockRejectedValue(new Error('offline'));

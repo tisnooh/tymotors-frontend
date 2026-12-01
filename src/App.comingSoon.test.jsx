@@ -6,7 +6,7 @@ import App from './App';
 jest.mock('react-router-dom', () => {
   global.TextEncoder = require('util').TextEncoder;
   return jest.requireActual('react-router');
-});
+}, { virtual: true });
 jest.mock('@/contexts/AuthContext', () => ({ AuthProvider: ({ children }) => children }));
 jest.mock('@/contexts/AppContext', () => ({ AppProvider: () => { throw new Error('Public store must stay closed'); } }));
 jest.mock('@/admin/AdminApp', () => ({ __esModule: true, default: () => <h1>Administration sécurisée</h1> }));

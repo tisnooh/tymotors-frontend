@@ -1,4 +1,5 @@
 import { api } from '@/lib/api';
+import { formatPrice } from '@/lib/format';
 
 export const adminApi = {
   get: (path, params, signal) => api.get(`/admin/${path}`, { params, signal }).then(r => r.data),
@@ -22,7 +23,7 @@ export function errorMessage(error) {
   return typeof detail === 'string' ? detail : error.message || 'Une erreur est survenue. Réessayez.';
 }
 
-export const money = cents => cents == null ? 'Non disponible' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+export const money = cents => cents == null ? 'Non disponible' : formatPrice(cents / 100, 'EUR', 'fr');
 export const date = value => value ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value)) : '—';
 export const labels = {
   pending: 'Nouvelle', paid: 'Payée', unpaid: 'Non payée', failed: 'Échoué', payment_failed: 'Paiement échoué',
