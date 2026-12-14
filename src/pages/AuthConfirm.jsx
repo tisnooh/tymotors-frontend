@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthEmail } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
+import { setCachedAccessToken } from '@/lib/authSession';
 
 export default function AuthConfirm() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  const verification = useRef(null);
   const [state, setState] = useState({ status: 'loading', message: 'Validation de votre lien sécurisé…' });
 
   useEffect(() => {
@@ -18,7 +20,20 @@ export default function AuthConfirm() {
         if (active) setState({ status: 'error', message: 'Ce lien est invalide ou incomplet.' });
         return;
       }
-      const { error } = await supabase.auth.verifyOtp({ token_hash, type });
+      const key = `${type}:${token_hash}`;
+      // StrictMode can restart an effect while the first verification is still
+      // in flight. Reuse that promise rather than consume the one-time token twice.
+      if (verification.current?.key !== key) {
+        verification.current = { key, request: supabase.auth.verifyOtp({ token_hash, type }) };
+      }
+      let result;
+      try { result = await verification.current.request; }
+      catch {
+        if (active) setState({ status: 'error', message: 'La confirmation est momentanément indisponible. Réessayez plus tard.' });
+        return;
+      }
+      if (!active) return;
+      const { data, error } = result;
       if (error) {
         if (active) setState({ status: 'error', message: 'Ce lien est invalide, expiré ou a déjà été utilisé.' });
         return;
@@ -28,6 +43,7 @@ export default function AuthConfirm() {
         return;
       }
       if (type === 'email' || type === 'signup') {
+        setCachedAccessToken(data?.session?.access_token);
         try { await AuthEmail.welcome(); } catch { /* The confirmed account remains valid; failure is logged server-side. */ }
       }
       if (active) setState({ status: 'success', message: type === 'email_change' ? 'Votre nouvelle adresse email est confirmée.' : 'Votre adresse email est confirmée.' });

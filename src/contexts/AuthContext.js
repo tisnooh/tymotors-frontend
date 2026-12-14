@@ -67,6 +67,13 @@ export function AuthProvider({ children }) {
       options: { data: { full_name: fullName }, emailRedirectTo: `${window.location.origin}/auth/confirm` },
     });
     if (error) throw error;
+    if (data.session) {
+      setCachedAccessToken(data.session.access_token);
+      setSession(data.session);
+      // The API deduplicates by user ID. A delivery failure must not undo an
+      // account which Supabase has already created and confirmed.
+      try { await AuthEmail.welcome(fullName); } catch { /* Delivery is recorded server-side. */ }
+    }
     return data;
   }, []);
 

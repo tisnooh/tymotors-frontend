@@ -1,7 +1,7 @@
 import React from 'react';
 import '@/App.css';
 import '@/lib/i18n';
-import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Outlet, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AppProvider } from '@/contexts/AppContext';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -54,6 +54,57 @@ const TOASTER_STYLE = {
 };
 
 const TOAST_OPTIONS = { style: TOASTER_STYLE };
+
+// Account/security and email actions remain available while purchases are closed.
+// Do not mount the store provider or its navigation for these utility pages.
+function MaintenanceLayout() {
+  React.useEffect(() => {
+    document.title = 'TYMotors — Espace client';
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.appendChild(robots);
+    }
+    robots.content = 'noindex, nofollow';
+  }, []);
+  return <div className="App relative min-h-screen bg-[#050608]">
+    <header className="absolute inset-x-0 top-0 border-b border-[#232B3A]">
+      <div className="ty-container flex h-24 items-center justify-between gap-5">
+        <Link to="/" aria-label="TYMotors — accueil"><img src="/tymotors-logo.png" alt="TYMotors" width="193" height="31" /></Link>
+        <Link to="/" className="text-sm text-ty-textMid hover:text-white">Accueil</Link>
+      </div>
+    </header>
+    <Outlet />
+  </div>;
+}
+
+function MaintenanceRoutes() {
+  return <React.Suspense fallback={<div className="min-h-screen bg-[#050608]" aria-label="Chargement" />}>
+    <Routes>
+      <Route element={<MaintenanceLayout />}>
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/forgot-password" element={<Navigate to="/auth?mode=forgot" replace />} />
+        <Route path="/auth/confirm" element={<AuthConfirm />} />
+        <Route path="/auth/reset" element={<ResetPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/newsletter/confirm" element={<NewsletterAction action="confirm" />} />
+        <Route path="/newsletter/unsubscribe" element={<NewsletterAction action="unsubscribe" />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/account/orders/:orderId" element={<Account />} />
+        <Route path="/support/track" element={<TrackPage />} />
+        <Route path="/support/contact" element={<ContactPage />} />
+        <Route path="/support/returns" element={<ReturnsPage />} />
+        <Route path="/legal/withdrawal" element={<ReturnsPage />} />
+        <Route path="/legal/privacy" element={<PrivacyPage />} />
+        <Route path="/legal/terms" element={<TermsPage />} />
+        <Route path="/legal/mentions" element={<MentionsPage />} />
+        <Route path="/legal/cookies" element={<CookiesPage />} />
+      </Route>
+      <Route path="*" element={<ComingSoon />} />
+    </Routes>
+  </React.Suspense>;
+}
 
 function Shell() {
   const [ready, setReady] = React.useState(() => {
@@ -137,7 +188,7 @@ export default function App() {
         <React.Suspense fallback={<div className="min-h-screen bg-[#050608]" aria-label="Chargement" />}>
         <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
-        <Route path="*" element={STOREFRONT_COMING_SOON ? <ComingSoon /> : <AppProvider>
+        <Route path="*" element={STOREFRONT_COMING_SOON ? <MaintenanceRoutes /> : <AppProvider>
           <SmoothScrollProvider>
             <Shell />
           </SmoothScrollProvider>
